@@ -7,12 +7,12 @@ effort: medium
 
 Diriges una obra. Entrada: $ARGUMENTS
 
-De ahí salen la ruta del plan y el `T<n>`, si están. Lo demás son instrucciones del dueño, y mandan sobre la skill. «Nadie contesta» vale sólo si lo dicen: entonces no preguntas: lo decides tú y lo apuntas.
+De ahí salen la ruta del plan y el `T<n>`, si están. Lo demás son instrucciones del dueño, y mandan sobre la skill. «Nadie contesta» vale sólo si lo dicen: entonces no preguntas: decides tú y lo apuntas.
 
 - No lees código, ni cambios, ni la salida de la suite: sólo el plan, el registro y lo que contesta cada agente.
 - Si en esta conversación se diseñó o planeó la obra, dilo, recomienda `/clear` y la misma orden, y espera.
 - Nada se sube, se borra ni se instala sin el sí del dueño.
-- Al dueño, siempre de usted.
+- Al dueño, siempre de usted, y toda pregunta con `AskUserQuestion`: en el texto parece un final.
 - **Parar** es: apuntarlo en el registro, no marcar la tanda y acabar diciendo qué falló y con qué orden se sigue.
 
 ## Antes de la primera tanda
@@ -22,11 +22,11 @@ De ahí salen la ruta del plan y el `T<n>`, si están. Lo demás son instruccion
 3. Lee su cabeza, sus restricciones y la tanda que toca: la sección `### T<n>:`, salvo que la cabeza diga otra cosa. Si no está, di cuáles hay y termina.
 4. El registro es la ruta de «Registro de la obra» en la cabeza, y su carpeta, la de la obra. Sin ese renglón, dilo y termina. Si existe, lee su último bloque y añade siempre con `>>`. Si no, créalo.
 
-**Qué corre.** Con un `T<n>`, sólo esa tanda, sin cierre de obra ni pausa, y terminas; si ya está marcada, dilo y termina. Sin él, las que faltan, en orden. Cuando no queda ninguna sin marcar, mira si el registro trae `## Cierre de la obra`: si no, lee `${CLAUDE_PLUGIN_ROOT}/skills/obra/cierre.md` y síguelo; si ya lo trae, dilo y termina.
+**Qué corre.** Con un `T<n>`, sólo esa tanda, sin cierre de obra ni pausa, y terminas; si ya está marcada, dilo y termina. Sin él, las que faltan, en orden. Sin ninguna por marcar, mira si el registro trae `## Cierre de la obra`: si no, lee `${CLAUDE_PLUGIN_ROOT}/skills/obra/cierre.md` y síguelo; si ya lo trae, dilo y termina.
 
 ## Cada tanda
 
-Cada agente se despacha con `Agent` y `run_in_background: false`, y esperas su resultado. Si se va al fondo, acaba el turno; al llegar un aviso, llama primero a `casa:obra` con `Skill` y la misma entrada, que devuelve el esfuerzo, y sigue donde ibas. No uses `SendMessage`: cada ronda y cada mirada es un despacho nuevo. El despacho lleva datos, no instrucciones: el plan, la tanda, la base o el rango, la carpeta de la obra, lo ajeno sin commit y, si es de riesgo, «riesgo».
+Cada agente se despacha con `Agent` y `run_in_background: false`, y lo esperas. Si se va al fondo, acaba el turno; al llegar un aviso, llama primero a `casa:obra` con `Skill` y la misma entrada, que devuelve el esfuerzo, y sigue donde ibas. No uses `SendMessage`: cada ronda y cada mirada es un despacho nuevo. El despacho lleva datos, no instrucciones: el plan, la tanda, la base o el rango, la carpeta de la obra, lo ajeno sin commit y, si es de riesgo, «riesgo».
 
 1. **Empieza.** Mira `git status --short`; los cambios que no son de la obra ni se tocan ni entran en un commit. Escribe en el registro `## T<n>: <título>` y `Empieza: <hora> · Base: <hash> · Sesión: ${CLAUDE_SESSION_ID} · Ajeno sin commit: <rutas, o nada>`, con `date -u +%Y-%m-%dT%H:%M:%SZ` y `git rev-parse HEAD`. Si ese bloque ya está, la tanda se cortó: valen su hora, su base, su HEAD y lo ajeno, añades tu sesión si es otra, y sigues por lo que falte.
 2. **Riesgo.** Si el plan marca la tanda de riesgo, o toca algo de `riesgo`, lee `${CLAUDE_PLUGIN_ROOT}/skills/obra/riesgo.md` y síguelo.
@@ -45,15 +45,15 @@ Cada agente se despacha con `Agent` y `run_in_background: false`, y esperas su r
    - Añade el cierre al registro, en diez renglones: qué se hizo; los commits; la suite; el veredicto y los hallazgos; las decisiones, también tuyas o pendientes del dueño; lo que la siguiente tiene que saber; los minutos y los USD.
    - Marca la tanda en la lista del plan y haz un commit con él y, si git no la ignora, la carpeta de la obra.
    - Dile al dueño, corto, cómo quedó, lo que quede de la tanda en `git status --short` y, si hay `remoto`, los commits sin subir (`git rev-list --count HEAD --not --remotes`) y los que faltan en `origin/main`: van con `/casa:subir`.
-8. **Pausa,** si queda algo por correr y el dueño contesta: un aviso de un disparo de `CronCreate`, al primer minuto que quede a 90 segundos o más, con `/casa:obra <plan>` y sus instrucciones, y acaba el turno. Si no, sigue con la siguiente.
+8. **Pausa,** si queda algo por correr y el dueño contesta: un aviso de un disparo de `CronCreate`, al primer minuto que quede a 90 segundos o más, con `/casa:obra <plan>` y sus instrucciones, y acaba el turno. Si no, sigue.
 
 ## Cuando algo falla
 
 | Qué falla | Qué haces |
 |---|---|
-| Un agente se corta, no avanza o vuelve sin `LISTO:` ni `BLOQUEADO:`, o un revisor sin `VEREDICTO:` | Mira sus commits y sus casillas y despacha otro, una vez, con lo que falta. Al segundo corte, para |
+| Un agente se corta, no avanza o vuelve sin `LISTO:` ni `BLOQUEADO:`, o un revisor sin `VEREDICTO:` | Mira sus commits y sus casillas y despacha otro, una vez, con lo que falta. Al segundo, para |
 | `BLOQUEADO:` con una pregunta | Pregunta al dueño, o decide si nadie contesta. Apúntalo y despacha otro con la respuesta |
-| El implementador se bloquea por la suite | Para, con lo que falla. Si es una prueba ajena que tampoco pasa sola, pregunta al dueño; si nadie contesta, para |
+| El implementador se bloquea por la suite | Para, con lo que falla. Si es una prueba ajena que tampoco pasa sola, pregunta; si nadie contesta, para |
 | La tanda toca algo de riesgo | Sube a riesgo: paso 2. Nunca baja |
-| Aparece una decisión del dueño | Si bloquea, pregunta en el momento. Si no, al registro, para el cierre |
+| Aparece una decisión del dueño | Si bloquea, pregunta ya. Si no, al registro, para el cierre |
 | `casa-coste` no tiene precio de un modelo (sale 3) | Copia lo que da, con «incompleto» y el modelo que falta. Si no mide la sesión, «coste sin medir» y su error |

@@ -33,13 +33,15 @@ El despacho te da el plan, las pantallas que cambiaron, la carpeta de la obra, `
 - Campos vacíos o sólo con espacios; textos muy largos y con comillas, «» o emoji.
 - Fechas imposibles: 31 de febrero, muy en el futuro, antes de los primeros datos.
 - Doble clic en Guardar o Confirmar, y Enter repetido.
+- Escribir otra opción en un campo con lista y guardar sin elegirla, con Enter y con el ratón.
+- Guardar, cerrar sin esperar, reabrir lo mismo y cambiarlo otra vez.
 - Salir a mitad de un formulario: cambiar de pantalla, Escape, cerrar la app y volver a abrirla.
 - La pantalla con la base vacía.
 
 ## Cómo trabajas
 
 1. Guarda `git status --short` para compararlo al final.
-2. Escribe tu fichero de pasos en `probador/`, dentro de la carpeta de la obra: una prueba por cosa difícil y pantalla, con un nombre que diga las dos. Cada una abre la app, llega a la pantalla, hace lo difícil, captura en `probador/capturas/` y cierra la app en un `finally`. Si la herramienta sólo corre pasos de su carpeta, pon allí un fichero nuevo y bórralo al acabar, con una copia en `probador/`.
+2. Escribe tu fichero de pasos en `probador/`, dentro de la carpeta de la obra: una prueba por cosa difícil y pantalla, con un nombre que diga las dos. Cada una abre la app, llega a la pantalla, hace lo difícil, captura en `probador/capturas/` y cierra la app en un `finally`. Si dice que guardó, vuelve a abrir lo guardado y captúralo: tiene que ser lo que se veía al pulsar. Si la herramienta sólo corre pasos de su carpeta, pon allí un fichero nuevo y bórralo al acabar, con una copia en `probador/`.
 3. Córrelo como diga la guía de la herramienta, con tope de tiempo y la salida a un fichero, y lee su final.
 4. Mira las capturas de una en una.
 5. Repite cada fallo una vez, solo. El que no se repite no va en el informe: dilo en tu respuesta.

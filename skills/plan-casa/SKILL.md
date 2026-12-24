@@ -33,7 +33,7 @@ El plan registra decisiones y casos, sin código. Se llama como su spec: `docs/c
 
 `una tarea del 14 de enero, vista el 15, sale en rojo; una del 15, no`
 
-Los casos límite, por su nombre, donde puedan darse: **el cero, el otro signo, el último día, la misma acción dos veces** y **cuál de dos procesos acaba antes**.
+Los casos límite, por su nombre, donde puedan darse: **el cero, el otro signo, el último día, la misma acción dos veces** y **cuál de dos procesos acaba antes**. Si la tanda toca lo que se guarda desde una pantalla, también los de la regla 9 de `${CLAUDE_PLUGIN_ROOT}/reglas.md`.
 
 **Con una sola tanda,** cada criterio de la spec va entre sus casos: `- [ ] 1.1 (C1) Una tarea que vencía ayer sale en rojo; una que vence hoy, no`. Así no hace falta revisar la obra entera.
 
@@ -126,7 +126,7 @@ Haz el commit del plan y mándaselo al dueño como fichero, sin esperar respuest
 - hay una tanda de riesgo que la spec no anunciaba;
 - aparece una decisión suya.
 
-Entonces la pregunta lleva dentro las tandas, el coste y lo que hay que decidir, y hasta su sí no se implementa nada: antes del commit, pon bajo el título del plan `**Falta su sí:** <la pregunta>`; con su sí, quítalo y haz otro commit. Subir, instalar y borrar piden siempre su sí.
+Entonces la pregunta, con `AskUserQuestion`, lleva dentro las tandas, el coste y lo que hay que decidir, y hasta su sí no se implementa nada: antes del commit, pon bajo el título del plan `**Falta su sí:** <la pregunta>`; con su sí, quítalo y haz otro commit. Subir, instalar y borrar piden siempre su sí.
 
 **Lo último que le dices** es la orden entera, y que la dé en una sesión nueva o tras un `/clear`, en Opus 5.6 · medium:
 

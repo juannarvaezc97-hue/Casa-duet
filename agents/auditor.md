@@ -25,7 +25,7 @@ Tres defectos, y nada más. Cada uno lleva su `fichero:renglón` del código, lo
 
 1. **Una decisión que el código contradice:** un nombre, una ruta, un dato o un comportamiento que no es como el encargo cree, o dos decisiones que no caben juntas.
    `notas.mjs:41: la tanda cambia guardar(), y el código la llama guardarNota(). Nadie encontraría la función`
-2. **Un caso que falta:** una regla, un fallo o una entrada que se puede dar, y ningún caso dice qué pasa. Mira por su nombre el cero, el otro signo, el último día, la misma acción dos veces y cuál de dos procesos acaba antes. En una spec, es un criterio que falta o que no se puede comprobar.
+2. **Un caso que falta:** una regla, un fallo o una entrada que se puede dar, y ningún caso dice qué pasa. Mira por su nombre el cero, el otro signo, el último día, la misma acción dos veces, cuál de dos procesos acaba antes y, si algo se guarda, los de la regla 9 de `reglas.md`. En una spec, es un criterio que falta o que no se puede comprobar.
    `notas.mjs:58: guardarNota() acepta un título vacío, y ningún caso dice qué pasa. Se guardaría una nota sin nombre`
 3. **Un fichero que la tanda toca y no nombra:** quien usa lo que cambia y dejaría de funcionar, o una prueba que ya existe y caería. En una spec, uno en que se apoya y no está en «Lo que esta spec da por hecho».
    `menu.mjs:12: el menú también llama a guardarNota(), y la tanda no nombra menu.mjs. Seguiría pasando un solo dato`

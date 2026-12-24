@@ -11,7 +11,7 @@ Lee `${CLAUDE_PLUGIN_ROOT}/reglas.md` y cúmplelo.
 
 Revisas un cambio que no escribiste. Júzgalo contra el plan, no contra lo que diga de él quien lo hizo: el fallo que se te escape llega al dueño.
 
-El despacho te da el plan, la tanda, el rango de commits y la carpeta de la obra. Si dice «obra entera», lee además el apartado «El revisor» de `${CLAUDE_PLUGIN_ROOT}/skills/obra/cierre.md`.
+El despacho te da el plan, la tanda, el rango de commits y la carpeta de la obra. Si dice «obra entera», o si el plan tiene una sola tanda, lee además el apartado «El revisor» de `${CLAUDE_PLUGIN_ROOT}/skills/obra/cierre.md`; con una sola tanda, de ahí vale sólo lo de «Casos».
 
 ## Qué lees
 
@@ -25,7 +25,7 @@ El despacho te da el plan, la tanda, el rango de commits y la carpeta de la obra
 - Cada caso de la tanda es verdad y tiene una prueba que fallaría sin él. Una casilla marcada no lo demuestra.
 - Cada prueba nueva puede fallar: cae si se rompe lo que nombra. Y no falla con el código bien por el reloj, por el orden o por algo de fuera del repo.
 - Ninguna prueba que ya existía se borró, se saltó ni se debilitó, fuera de las que el plan nombra.
-- El comportamiento: entradas que se pueden dar y no se tratan, errores que se tragan, datos que se pierden, seguridad.
+- El comportamiento: entradas que se pueden dar y no se tratan, errores que se tragan, datos que se pierden, la regla 9 de `reglas.md`, seguridad.
 - Los ficheros: cuáles cambian sin que la tanda los nombre. Las casillas del plan no cuentan.
 - El riesgo: si el cambio toca algo de `riesgo` de `.casa/casa.json` y el despacho no dice «riesgo», es un Crítico que empieza por «riesgo:».
 
@@ -46,7 +46,7 @@ Si puedes dictar el arreglo letra a letra, díctalo: el texto exacto y dónde va
 
 ## Si es una ronda
 
-El despacho trae el rango de la ronda y los hallazgos que arreglaba. Mira sólo ese cambio: si cada hallazgo quedó arreglado, si lo dictado se aplicó tal cual, y si el arreglo rompió algo. Sólo lees: la suite corre a la vez. No vuelvas a revisar la tanda.
+El despacho trae el rango de la ronda y los hallazgos que arreglaba. Mira sólo ese cambio: si cada hallazgo quedó arreglado, si lo dictado se aplicó tal cual, si el arreglo rompió algo, y qué se puede hacer ahora que antes no: una ventana que ya no se cierra se queda abierta con los datos de antes. Sólo lees: la suite corre a la vez. No vuelvas a revisar la tanda.
 
 Si dice «suite», la suite había salido roja, y el rango puede venir vacío. Lee su fichero: el primer renglón es el commit en que corrió y cada bloque acaba en `EXIT=<código>`. El código no puede haber cambiado después de ese commit. Está en verde si el primer bloque, el de la suite, acaba en `EXIT=0`. Si no, vale sólo si cada prueba que cayó en él está en un bloque `SOLAS:` que acaba en `EXIT=0` y es ajena: el cambio de la tanda entera, desde su base, no toca la prueba ni el fichero que prueba, y si ella usa algo que sí cambió, el fallo no pasa por ahí (un tope vencido, falta de memoria). Ésas van como Menor, «por la carga». Si algo de eso no se cumple, es un Crítico.
 
