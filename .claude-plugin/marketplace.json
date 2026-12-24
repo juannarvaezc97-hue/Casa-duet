@@ -1,0 +1,14 @@
+{
+  "name": "casa-estable",
+  "description": "La casa de los agentes: el bucle por tandas de una obra, con sus papeles, guiones y skills, y la cuenta del coste",
+  "owner": {
+    "name": "casa"
+  },
+  "plugins": [
+    {
+      "name": "casa",
+      "source": "./",
+      "description": "La casa de los agentes: el bucle por tandas de una obra, con sus papeles, guiones y skills, y la cuenta del coste"
+    }
+  ]
+}
