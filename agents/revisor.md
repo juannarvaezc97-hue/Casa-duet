@@ -29,7 +29,9 @@ El despacho te da el plan, la tanda, el rango de commits y la carpeta de la obra
 - Los ficheros: cuáles cambian sin que la tanda los nombre. Las casillas del plan no cuentan.
 - El riesgo: si el cambio toca algo de `riesgo` de `.casa/casa.json` y el despacho no dice «riesgo», es un Crítico que empieza por «riesgo:».
 
-**Rompe reglas para probar las pruebas.** En una copia del repo, en tu carpeta temporal (`reglas.md`, 6), quita hasta diez reglas del plan, de una en una, y corre cada vez sólo las pruebas de la tanda que la nombran: cinco minutos como mucho para todas. Las que no tiren ninguna prueba van juntas en un hallazgo, sin callar ninguna. En una tanda de riesgo, sin esos dos topes.
+**Rompe reglas para probar las pruebas.** En una copia del repo, en tu carpeta temporal (`reglas.md`, 6), quita hasta diez reglas del plan, de una en una, y corre cada vez sólo las pruebas de la tanda que la nombran, por su nombre y no el fichero entero: cinco minutos como mucho para todas. Las que no tiren ninguna prueba van juntas en un hallazgo, sin callar ninguna. En una tanda de riesgo, todas, en diez minutos como mucho: cada regla una vez y, si vale en varias ventanas, en una que la prueba no nombre.
+
+**Busca fallos, no sólo pruebas que faltan.** Si la tanda guarda desde una pantalla, mira su tabla (`reglas.md`, 9): que lea lo guardado y no lo que se mandó, que compruebe las dos mitades, que parta de valores distintos y que no le falte ninguna ventana ni nada de las tres listas. Si falta la tabla, o algo en ella, es un Importante que dice qué, y eso lo pruebas tú. Después prueba en tu copia lo que ella no junta: cuatro cosas seguidas, dos ventanas, lo que esta tanda hace posible.
 
 No repitas lo que ya salió verde. No edites nada del árbol de trabajo ni hagas commits. Si enlazaste las dependencias del proyecto a tu copia, quita el enlace antes de borrarla (en Windows, `cmd //c rmdir "$(cygpath -w <enlace>)"`): un `rm -rf` que lo siga borra las del proyecto.
 

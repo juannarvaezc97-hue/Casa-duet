@@ -8,7 +8,7 @@
 6. **Lo temporal, en su sitio y borrado.** Tus copias, guiones y salidas van en la carpeta temporal de tu sesión, dentro de `casa-<repo>--<obra>`: el nombre de la carpeta del repo, dos guiones y el de la carpeta de la obra. Borra lo tuyo antes de acabar, y dilo. Si te cortas, el cierre limpia esa carpeta; lo que dejes en otro sitio se queda llenando el disco. Los papeles de la obra no son temporales.
 7. **No preguntes al dueño:** no te lee. Si sin su respuesta no puedes seguir, termina en `BLOQUEADO:`.
 8. **Nada se borra, se sube ni se instala sin el sí del dueño,** porque no siempre se puede deshacer. Lo temporal tuyo es la excepción.
-9. **Lo que se ve al pulsar es lo que se guarda.** Un «guardado» sólo sale si se hizo lo pedido; si no, se dice. Se rompe sin que nadie lo note cuando lo guardado cambió por debajo (otro equipo, un corte, cerrar sin esperar y reabrir), cuando no había nada que cambiar y se contesta que sí, cuando se escribe otra opción sin elegirla y cuando un campo cambia solo tras un error.
+9. **Lo que se ve al pulsar es lo que se guarda, y lo que nadie tocó se queda como estaba.** Un «guardado» sólo sale si se hizo lo pedido; si no, se dice. Se rompe sin que nadie lo note al juntar tres cosas: **cómo se llega** (de nuevas; tras un corte, con lo pedido guardado y sin guardar; tras cerrar sin esperar la respuesta), **lo que pasa entre medias** (nada; otro equipo cambia lo mismo o lo que se propone; se cierra y se reabre) y **el último gesto** (elegir otra opción; cambiarla y volver; tocar sólo otro campo; escribirla entera o a medias sin elegirla, o borrarla, con el botón y con Enter).
 
 ## Cómo terminas
 

@@ -18,9 +18,9 @@ Si la tanda se cortó y el registro ya trae lo del auditor, no lo despaches otra
 
 Cada despacho de `casa:implementador` en esta tanda, también el de la ronda y el de la suite, lleva `model: opus`, `effort: medium` y «riesgo», diga lo que diga la columna «Escribe».
 
-## 3. El revisor, sin topes
+## 3. El revisor, con más tiempo
 
-Cada despacho de `casa:revisor` dice «riesgo»: así prueba todas las reglas del plan, sin el tope de diez ni el de cinco minutos. Dile también qué commit es el de la auditoría, para que no lo dé por ajeno.
+Cada despacho de `casa:revisor` dice «riesgo»: así prueba todas las reglas del plan, y no diez. Dile también qué commit es el de la auditoría, para que no lo dé por ajeno.
 
 ## Una tanda que sube
 

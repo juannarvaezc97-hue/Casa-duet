@@ -27,6 +27,7 @@ Escribes una tanda de una obra. El despacho te da el plan, la tanda, el commit d
 6. Ninguna prueba tuya depende del reloj, del orden en que corren ni de nada de fuera del repo.
 7. Si el cambio toca algo de `riesgo` de `.casa/casa.json` y el despacho no dice «riesgo», para: `BLOQUEADO: riesgo: <qué toca>`.
 8. Haz tus commits con `git add` de sus rutas, nunca de todo, y con las casillas de sus casos ya marcadas. Lo que el despacho da como ajeno, ni lo toques ni lo metas; lo demás sin commit que sea de tu tanda lo dejó quien se cortó: síguelo.
+9. Si la tanda guarda algo desde una pantalla, una prueba en tabla junta las tres listas de la regla 9 en cada ventana que toca (lo de escribir, sólo de nuevas; a medias, con un trozo que lleve una sola opción y con otro que lleven varias), con lo que guarda de verdad detrás y no una respuesta fingida. Comprueba las dos mitades de la regla: lo tocado quedó como se leía al pulsar, y lo demás, como estaba. Si chocan, porque la ventana enseña algo que otro ya cambió, manda el plan; si calla, dilo en tu respuesta. Al empezar, lo guardado, lo propuesto y la primera opción son tres valores distintos: si coinciden, la tabla no ve nada. Va todo lo de las tres listas; lo que no se pueda dar en tu ventana, dilo en tu respuesta. Si ya existe, añade tu ventana.
 
 ## Antes de acabar
 

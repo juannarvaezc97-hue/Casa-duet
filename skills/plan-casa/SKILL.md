@@ -33,7 +33,7 @@ El plan registra decisiones y casos, sin código. Se llama como su spec: `docs/c
 
 `una tarea del 14 de enero, vista el 15, sale en rojo; una del 15, no`
 
-Los casos límite, por su nombre, donde puedan darse: **el cero, el otro signo, el último día, la misma acción dos veces** y **cuál de dos procesos acaba antes**. Si la tanda toca lo que se guarda desde una pantalla, también los de la regla 9 de `${CLAUDE_PLUGIN_ROOT}/reglas.md`.
+Los casos límite, por su nombre, donde puedan darse: **el cero, el otro signo, el último día, la misma acción dos veces** y **cuál de dos procesos acaba antes**. Si la tanda guarda algo desde una pantalla, un caso más: la tabla de la regla 9 de `${CLAUDE_PLUGIN_ROOT}/reglas.md`, con las ventanas que recorre.
 
 **Con una sola tanda,** cada criterio de la spec va entre sus casos: `- [ ] 1.1 (C1) Una tarea que vencía ayer sale en rojo; una que vence hoy, no`. Así no hace falta revisar la obra entera.
 

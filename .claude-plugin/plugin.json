@@ -1,6 +1,6 @@
 {
   "name": "casa",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "description": "La casa de los agentes: el bucle por tandas de una obra, con sus papeles, guiones y skills, y la cuenta del coste",
   "author": { "name": "casa" }
 }

@@ -113,7 +113,7 @@ carpeta de la herramienta de capturas (`rutas.capturas`), tus `preferencias` y e
 |---|---|
 | Un agente se corta o no avanza | Mira lo que dejó y despacha otro, una vez. Al segundo corte, para y te lo dice |
 | La suite sale roja | El implementador la arregla, o demuestra que lo rojo es ajeno y pasa solo; el revisor lo mira. Si no, para |
-| La tanda toca algo de riesgo | Sube a riesgo: auditor, implementador en Opus y revisor sin topes. Nunca baja |
+| La tanda toca algo de riesgo | Sube a riesgo: auditor, implementador en Opus y revisor con más tiempo. Nunca baja |
 | Hace falta una decisión tuya | Si bloquea, te la pregunta en el momento; si no, va en el bloque del cierre |
 | `casa-coste` no tiene precio de un modelo | No da un total: dice «incompleto» y nombra el modelo |
 | Algo temporal sigue abierto en un programa | La limpieza lo deja entero, y el cierre dice, si se sabe, qué programa es |

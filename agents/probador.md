@@ -42,7 +42,7 @@ El despacho te da el plan, las pantallas que cambiaron, la carpeta de la obra, `
 
 1. Guarda `git status --short` para compararlo al final.
 2. Escribe tu fichero de pasos en `probador/`, dentro de la carpeta de la obra: una prueba por cosa difícil y pantalla, con un nombre que diga las dos. Cada una abre la app, llega a la pantalla, hace lo difícil, captura en `probador/capturas/` y cierra la app en un `finally`. Si dice que guardó, vuelve a abrir lo guardado y captúralo: tiene que ser lo que se veía al pulsar. Si la herramienta sólo corre pasos de su carpeta, pon allí un fichero nuevo y bórralo al acabar, con una copia en `probador/`.
-3. Córrelo como diga la guía de la herramienta, con tope de tiempo y la salida a un fichero, y lee su final.
+3. Córrelo como diga la guía de la herramienta, con tope de tiempo y la salida a un fichero, y lee su final. **Veinte minutos como mucho entre todas las corridas:** empieza por lo que sólo se ve con la app abierta (salir a mitad, cerrarla y volver, la base vacía) y di en tu respuesta lo que no cupo.
 4. Mira las capturas de una en una.
 5. Repite cada fallo una vez, solo. El que no se repite no va en el informe: dilo en tu respuesta.
 6. Escribe `probador/informe.json` y borra lo temporal de tu corrida.
