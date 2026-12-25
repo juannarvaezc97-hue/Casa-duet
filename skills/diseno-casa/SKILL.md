@@ -1,6 +1,6 @@
 ---
 name: diseno-casa
-description: "Antes de crear o cambiar algo del proyecto (una pantalla, un informe, una regla, una herramienta), lleva el pedido del dueño a un diseño aprobado y a su spec, pregunta por pregunta."
+description: "Antes de crear, cambiar o arreglar algo del proyecto (una pantalla, un informe, una regla, una herramienta), lleva el pedido del dueño a un diseño aprobado y a su spec, pregunta por pregunta."
 ---
 
 <!-- Parte de este texto adapta un trabajo de terceros con licencia MIT; el aviso, en LICENCIA-DE-TERCEROS, en la raíz del plugin. -->
@@ -25,9 +25,11 @@ Antes de la primera pregunta, di en una línea de qué tamaño parece el pedido.
 
 | Tamaño | Qué es | Qué se le presenta | Qué queda escrito |
 |---|---|---|---|
-| Consulta | «¿Se puede…?»: la salida es una respuesta | La pregunta y qué se va a probar, en dos o tres frases | Nada; lo que se construya para probar se tira |
-| Cambio pequeño | Un cambio acotado sobre algo que ya existe | Las preguntas que importan y un diseño corto en el chat | Nada; ni spec ni plan. Si estaba en la lista de obras (§4, 2), se marca al acabarlo |
+| Consulta | «¿Se puede…?»: la salida es una respuesta | La pregunta y qué se va a probar, en dos o tres frases | Nada; lo que se construya para probar va en una copia temporal y se tira |
+| Cambio pequeño | Un cambio acotado sobre algo que ya existe, o un fallo que él encuentra, también en una obra cerrada | Las preguntas que importan y un diseño corto en el chat | Un plan de una tanda, sin spec: con su sí, sigue con `casa:plan-casa`, §9 |
 | Obra | Algo nuevo, o un cambio en cómo encajan varias partes | El proceso de §4 | La spec, y después el plan |
+
+Sin plan ni revisión entra sólo lo que él dicta letra a letra (un texto, un color, un número), y pasa la suite.
 
 En la duda, el mayor. Si aparece más de lo previsto, para, dilo y sube; sólo el dueño lo baja. Una consulta que sale bien no aprueba el cambio que le sigue.
 
@@ -62,7 +64,7 @@ En la duda, el mayor. Si aparece más de lo previsto, para, dilo y sube; sólo e
 7. **Presenta el diseño por partes:** qué se ve, qué se guarda, qué pasa cuando algo falla, cómo se prueba y qué no se hace. Pide su visto bueno; sólo con él se escribe la spec.
 8. **Escribe la spec** (§6) y haz su commit.
 9. **Si la obra es de riesgo** (toca algo de `riesgo` de `.casa/casa.json`), despacha `casa:auditor` con la ruta de la spec y «la spec contra el código», sin `model` ni topes tuyos, y espera lo que traiga. Apúntalo en `diseno-notas.md`, tal cual y con su gravedad: el cierre de la obra lo cuenta. Corrige lo que sea claro; lo que cambie algo que el dueño aprobó, pregúntaselo. En una obra sin riesgo no hay auditor.
-10. **Pide su visto bueno a la spec escrita:** «La spec está guardada en `<ruta>`. Le pido que la revise y me diga si quiere cambiar algo antes del plan». Con su sí, cambia el `Estado:`, haz el commit y sigue con `/casa:plan-casa`.
+10. **Pide su visto bueno a la spec escrita:** «La spec está guardada en `<ruta>`. Le pido que la revise y me diga si quiere cambiar algo antes del plan». Con su sí, cambia el `Estado:` y haz el commit. Con una sola tanda, sigue con `casa:plan-casa`. Con dos o más, el plan va en una conversación limpia, porque releer ésta en cada paso cuesta más que leer la spec: mira que las notas traigan todo lo que él decidió y dale la orden entera, para una sesión nueva o tras un `/clear`: `/casa:plan-casa docs/casa/specs/2027-01-15-tareas-vencidas.md`.
 
 Cada visto bueno aprueba lo que se le presentó y nada más: ni la idea aprueba la spec, ni la spec el plan.
 
@@ -88,7 +90,7 @@ Va en `docs/casa/specs/2027-01-15-tareas-vencidas.md`, con las palabras del due�
 - `## Lo que decidí sin preguntarle`: diez renglones como mucho, los que más le importarían, cada uno con lo decidido y su porqué: `Una tarea sin fecha no sale en rojo: sin fecha no hay vencimiento`.
 - **Qué NO se hace,** y lo anotado para después.
 - **Estimación gruesa y vigencia:**
-  - cuántas tandas, cuáles de riesgo, y el rango en minutos y USD: por las tandas cerradas de `.casa/obras/*/progress.md` cuyo bloque lleva `Empieza:` (las otras son de la casa de antes); si no hay, escrito «estimado» y por tanda: de 2 a 15 minutos y de 0,5 a 3 USD, si toca pocos ficheros y la suite tarda segundos; si no, de 45 a 90 y de 4 a 8. Con dos tandas o más, suma siempre el cierre: hasta 30 minutos y 4 USD;
+  - cuántas tandas, cuáles de riesgo, y el rango en minutos y USD: por las tandas cerradas de `.casa/obras/*/progress.md` cuyo bloque lleva `Empieza:` (las otras son de la casa de antes); si no hay, escrito «estimado» y por tanda: de 2 a 15 minutos y de 0,5 a 3 USD, si toca pocos ficheros y la suite tarda segundos; si no, de 45 a 90 y de 5 a 8, o de 8 a 16 si es de riesgo. Con dos tandas o más, suma el cierre, de 30 a 80 minutos y de 4 a 9 USD. Di también el total de la obra, con el diseño y el plan;
   - `**BASE:**` y el hash del commit sobre el que se diseñó;
   - **«Lo que esta spec da por hecho»:** cada fichero del repo en que se apoya, con su ruta entera desde la raíz y entre acentos graves; lo de fuera del repo, aparte.
 
@@ -96,4 +98,4 @@ Antes de enseñarla: nada «por definir» ni a medias, ninguna sección contradi
 
 ## 7. Lo que no hace
 
-No escribe código ni pruebas, no abre ramas y no reparte las tandas: eso es del plan.
+No escribe código ni pruebas, salvo lo dictado letra a letra; no abre ramas y no reparte las tandas: eso es del plan.

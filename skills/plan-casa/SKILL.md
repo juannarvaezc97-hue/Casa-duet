@@ -9,11 +9,11 @@ description: "Con una spec aprobada por el dueño y antes de tocar código, escr
 
 Lee antes, si existen, `.casa/propio/plan-casa.md` (manda sobre esta skill) y `.casa/casa.json`. Al dueño, siempre de usted.
 
-El plan registra decisiones y casos, sin código. Se llama como su spec: `docs/casa/plans/2027-01-15-tareas-vencidas.md`. Si la spec no está `aprobada` en su `Estado:`, para y pide el visto bueno. Si te dan un plan con `Falta su sí:`, ya está escrito: ve al §7 y haz esa pregunta.
+El plan registra decisiones y casos, sin código. Se llama como su spec: `docs/casa/plans/2027-01-15-tareas-vencidas.md`. Si la spec no está `aprobada` en su `Estado:`, para y pide el visto bueno. Si te dan un plan, ya está escrito: sigue por lo que le falte del §6 en adelante; con `Falta su sí:`, haz esa pregunta. Un cambio pequeño no lleva spec: el §9 dice qué cambia.
 
 ## 1. Antes de repartir
 
-- **La sesión:** si `diseno-notas.md`, en la carpeta de la obra, no trae el renglón de ésta, añádelo: `Empieza: <date -u +%Y-%m-%dT%H:%M:%SZ> · Sesión: ${CLAUDE_SESSION_ID}`.
+- **La sesión:** lee `diseno-notas.md`, en la carpeta de la obra. Si no trae el renglón de ésta, añádelo: `Empieza: <date -u +%Y-%m-%dT%H:%M:%SZ> · Sesión: ${CLAUDE_SESSION_ID}`.
 - **La vigencia:** `git diff --stat <BASE> -- <rutas de «Lo que esta spec da por hecho»>`.
   - Sin salida, sigue. Pero una ruta mal escrita tampoco da salida: mira que cada una esté en `git ls-tree -r --name-only <BASE>`.
   - Un nombre o un renglón que cambió de sitio: ajústalo en el plan.
@@ -33,7 +33,7 @@ El plan registra decisiones y casos, sin código. Se llama como su spec: `docs/c
 
 `una tarea del 14 de enero, vista el 15, sale en rojo; una del 15, no`
 
-Los casos límite, por su nombre, donde puedan darse: **el cero, el otro signo, el último día, la misma acción dos veces** y **cuál de dos procesos acaba antes**. Si la tanda guarda algo desde una pantalla, un caso más: la tabla de la regla 9 de `${CLAUDE_PLUGIN_ROOT}/reglas.md`, con las ventanas que recorre.
+Los casos límite, por su nombre, donde puedan darse: **el cero, el otro signo, el último día, la misma acción dos veces** y **cuál de dos procesos acaba antes**. Si una tanda cambia lo que se guarda desde una pantalla, aunque sólo toque el servidor, un caso más: la tabla de la regla 9 de `${CLAUDE_PLUGIN_ROOT}/reglas.md`, con las ventanas que recorre. Si lo cambian varias, va en la última, y las otras lo dicen.
 
 **Con una sola tanda,** cada criterio de la spec va entre sus casos: `- [ ] 1.1 (C1) Una tarea que vencía ayer sale en rojo; una que vence hoy, no`. Así no hace falta revisar la obra entera.
 
@@ -110,7 +110,16 @@ Antes de enseñarlo, con la spec delante, y arreglando en el sitio:
 
 Y mira que cada criterio de la spec tenga su tanda.
 
-## 6. Lo que costó diseñar
+## 6. Los auditores, antes de empezar
+
+Haz el commit del plan y mándaselo al dueño como fichero: la orden para empezar se la das cuando acaben los auditores. Sin esperarle, despacha a la vez, sin `model` ni topes tuyos, con el plan y la carpeta de la obra:
+
+- un `casa:auditor` por tanda de riesgo: cuál, y «la tanda contra el código»;
+- otro con «la obra entera», si hay dos tandas o más o si la única no es de riesgo.
+
+Apunta lo que traigan en `diseno-notas.md`, tal cual, con su gravedad y quién lo trajo: el cierre lo cuenta. Los textos de los Críticos e Importantes entran al plan donde dicen; si dos chocan, decides con la spec delante. Cada tanda de riesgo lleva entonces, bajo su título, `**Auditada:** 2027-01-15`. Lo corregido no se vuelve a auditar.
+
+## 7. Lo que costó diseñar
 
 Por cada renglón `Empieza:` de `diseno-notas.md`, corre `casa-coste --sesion <id> --desde <esa hora>` (si no está en el PATH, `node "${CLAUDE_PLUGIN_ROOT}/guiones/casa-coste.mjs"`). Suma los `reloj` y los `TOTAL`; el plan acaba así:
 
@@ -118,9 +127,9 @@ Por cada renglón `Empieza:` de `diseno-notas.md`, corre `casa-coste --sesion <i
 
 Una sesión que no se puede medir va detrás, con `sin medir` y su error; si falta un precio, «incompleto» y el modelo.
 
-## 7. El visto bueno: preaprobado, con tres topes
+## 8. El visto bueno: preaprobado, con tres topes
 
-Haz el commit del plan y mándaselo al dueño como fichero, sin esperar respuesta. Para y pregúntale sólo si:
+Haz el commit y dile en un renglón qué cambiaron los auditores. Para y pregúntale sólo si:
 
 - cuesta más que la estimación de la spec más un 25 %;
 - hay una tanda de riesgo que la spec no anunciaba;
@@ -132,4 +141,8 @@ Entonces la pregunta, con `AskUserQuestion`, lleva dentro las tandas, el coste y
 
 `/casa:obra docs/casa/plans/2027-01-15-tareas-vencidas.md`
 
-Esta skill no abre la obra ni ramas.
+## 9. Un cambio pequeño
+
+Llega de `/casa:diseno-casa`, aprobado en esta conversación. Es la misma plantilla con una sola tanda, `**Spec:** ninguna: «<sus palabras>»` y, entre los casos, todo lo que él aprobó; sin vigencia ni coste de diseño, y con auditor sólo si es de riesgo. Si no cabe en una tanda, es una obra: díselo. Con su commit, llama tú a `casa:obra` con `Skill` y la ruta del plan.
+
+Esta skill no abre ramas ni, fuera de eso, la obra.

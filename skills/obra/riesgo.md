@@ -4,15 +4,13 @@ En una tanda de riesgo cambian tres cosas. Lo demás va como en la skill. En su 
 
 ## 1. El auditor, antes del implementador
 
-Despacha `casa:auditor` con el plan, la tanda, «la tanda contra el código» y la carpeta de la obra. Va una vez: lo corregido no se vuelve a auditar.
+Si la tanda trae `**Auditada:**` y las de antes dejaron lo que el plan decía, no va: sigue en el 2. Si falta ese renglón, o algo que esta tanda usa quedó distinto, despacha `casa:auditor` con el plan, la tanda, «la tanda contra el código», la carpeta de la obra y lo que quedó distinto. Lo corregido no se vuelve a auditar.
 
 Con lo que traiga:
 
 - **Apúntalo en el registro,** tal cual y con su gravedad: el cierre de la obra lo cuenta. Si no trae nada, `Auditor: sin defectos`.
-- **Los Críticos e Importantes entran al encargo:** copia el texto que dicta en la sección de la tanda del plan, donde dice. Así lo leen quien implementa y quien revisa. Haz un commit sólo con el plan.
+- **Los Críticos e Importantes entran al encargo:** copia el texto que dicta en la sección de la tanda del plan, donde dice. Así lo leen quien implementa y quien revisa. Pon `**Auditada:** <fecha>` bajo su título, traiga algo o no, y haz un commit sólo con el plan.
 - **Una «decisión del dueño»** se pregunta antes de implementar. Si nadie contesta, decides tú y lo apuntas. La respuesta también entra en la sección.
-
-Si la tanda se cortó y el registro ya trae lo del auditor, no lo despaches otra vez: mira que esté en el plan y sigue.
 
 ## 2. El implementador, en Opus
 
@@ -20,7 +18,7 @@ Cada despacho de `casa:implementador` en esta tanda, también el de la ronda y e
 
 ## 3. El revisor, con más tiempo
 
-Cada despacho de `casa:revisor` dice «riesgo»: así prueba todas las reglas del plan, y no diez. Dile también qué commit es el de la auditoría, para que no lo dé por ajeno.
+Cada despacho de `casa:revisor` dice «riesgo»: así prueba todas las reglas del plan, y no diez. Si la auditoría fue en la tanda, dile también cuál es su commit, para que no lo dé por ajeno.
 
 ## Una tanda que sube
 

@@ -35,12 +35,14 @@ claude plugin update casa@casa-estable --scope project
 
 1. **Diseñar.** `/casa:diseno-casa` con lo que quieres. Te pregunta tres cosas, una por mensaje: qué entra, cómo sabremos
    que salió bien y cómo lo usas. Lo demás lo decide y lo deja escrito. Si cambian pantallas, ves una lámina «Hoy /
-   Después» antes de aprobar. Con tu sí queda la spec, con criterios numerados. Un cambio pequeño se diseña en el chat.
-2. **Planear.** `/casa:plan-casa`. El plan reparte la spec en tandas, cada una con sus decisiones y sus casos. Sólo te
+   Después» antes de aprobar. Con tu sí queda la spec, con criterios numerados. Un cambio pequeño,
+   o un fallo que encuentres después, se aprueba en el chat y va en una sola tanda, sin spec: se escribe, se revisa y pasa la suite.
+2. **Planear.** `/casa:plan-casa`. El plan reparte la spec en tandas, cada una con sus decisiones y sus casos. Antes de
+   empezar, el auditor lee contra el código cada tanda de riesgo y, una vez, la obra entera con su spec. Sólo te
    pregunta si cuesta mucho más de lo previsto, si hay un riesgo que no se anunció o una decisión tuya.
 3. **Correr.** En una sesión nueva o tras un `/clear`, en Opus 5.6 · medium: `/casa:obra <plan>`. Por cada tanda, un
-   implementador la escribe con sus pruebas, un revisor la mira, hay como mucho una ronda de arreglos, la suite corre
-   entera una vez y la tanda se cierra con su commit y su coste. Entre tandas hace una pausa.
+   implementador la escribe con sus pruebas, un revisor la mira, hay una ronda de arreglos si hace falta, la suite corre
+   entera una vez y la tanda se cierra con su commit y su coste. Lo técnico lo decide quien dirige, y te lo dice al cerrar.
 4. **Cerrar.** Al acabar la última: se revisa la obra entera, el probador usa la app si cambiaron pantallas, se arregla lo
    grave en una pasada y recibes el bloque final: decisiones, preguntas, lo que no se verificó y el coste.
 5. **Subir.** `/casa:subir`, cuando tú quieras: nada sube solo. Cada cierre, de tanda o de obra, te recuerda cuántos commits
@@ -69,8 +71,8 @@ No se llaman a mano: los despachan las skills.
   antes y sus commits.
 - **`revisor`** (Opus 5.6 · high) revisa la tanda contra su sección del plan, sin tocar el código, y quita reglas en una
   copia para ver si alguna prueba cae.
-- **`auditor`** (Opus 5.6 · high) sólo en lo que es de riesgo: lee el encargo contra el código antes de que se escriba
-  nada.
+- **`auditor`** (Opus 5.6 · high) lee contra el código, antes de que se escriba nada: la spec de una obra de riesgo, cada
+  tanda de riesgo y, una vez, la obra entera.
 - **`probador`** (Haiku 5.5 · xhigh) al cerrar una obra con pantallas, usa la app escondida como un usuario difícil y trae
   cada fallo con su captura y sus pasos.
 - **`laminas`** (Haiku 5.5 · high) hace las láminas «Hoy / Después» con capturas reales. No decide nada.
@@ -114,7 +116,7 @@ carpeta de la herramienta de capturas (`rutas.capturas`), tus `preferencias` y e
 | Un agente se corta o no avanza | Mira lo que dejó y despacha otro, una vez. Al segundo corte, para y te lo dice |
 | La suite sale roja | El implementador la arregla, o demuestra que lo rojo es ajeno y pasa solo; el revisor lo mira. Si no, para |
 | La tanda toca algo de riesgo | Sube a riesgo: auditor, implementador en Opus y revisor con más tiempo. Nunca baja |
-| Hace falta una decisión tuya | Si bloquea, te la pregunta en el momento; si no, va en el bloque del cierre |
+| Hace falta una decisión tuya | Si bloquea o es grave, te la pregunta en el momento; si no, va en el bloque del cierre |
 | `casa-coste` no tiene precio de un modelo | No da un total: dice «incompleto» y nombra el modelo |
 | Algo temporal sigue abierto en un programa | La limpieza lo deja entero, y el cierre dice, si se sabe, qué programa es |
 

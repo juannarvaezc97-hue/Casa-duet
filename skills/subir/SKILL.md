@@ -16,9 +16,10 @@ Lee antes, si existen, `.casa/propio/subir.md` (manda sobre esta skill) y `.casa
    - la rama, por delante y por detrás: `git rev-list --count @{u}..HEAD` y `git rev-list --count HEAD..@{u}`. Si aún no está en el remoto, cuenta desde `origin/main`;
    - `git rev-parse --short=8 <ref>`, una orden por ref: `HEAD`, `main`, `origin/main` y la remota de la rama. Apúntalos: son los hashes de antes;
    - si `main` puede avanzar directo: `git merge-base --is-ancestor origin/main HEAD`;
-   - las etiquetas de `git tag -l 'v*'` que no salen en `git ls-remote --tags origin`, con su commit y si ya está en el remoto.
+   - las etiquetas de `git tag -l 'v*'` que no salen en `git ls-remote --tags origin`, con su commit y si ya está en el remoto;
+   - si el plan más nuevo de `docs/casa/plans/` tiene tandas sin marcar, o su registro no trae `## Cierre de la obra`: dónde quedó esa obra, y si hay commits de código después del de su última suite en verde (primer renglón de su `…-suite.txt`).
 3. **Si el remoto trae commits que aquí no están,** esa casilla no se ofrece. Enseña cuántos son y sus títulos (`git log --oneline HEAD..@{u}`, o `HEAD..origin/main`), y no traigas, mezcles ni fuerces nada: se decide aparte.
-4. **Pregunta** con `AskUserQuestion` y casillas (`multiSelect`), sólo las que apliquen y con sus cifras también en el texto: subir la rama (N commits; si hay un gancho, lo que tarda); avanzar `main` hasta `HEAD` y subirla; subir la etiqueta `vX.Y.Z`. Si la rama es `main`, es una sola casilla. Si no hay nada que subir, dilo y acaba. Si marca `main` o una etiqueta sin la rama y eso llevaría commits sin subir, díselo y vuelve a preguntar.
+4. **Pregunta** con `AskUserQuestion` y casillas (`multiSelect`), sólo las que apliquen y con sus cifras también en el texto, y ahí mismo la obra a medias, si la hay: subir la rama (N commits; si hay un gancho, lo que tarda); avanzar `main` hasta `HEAD` y subirla; subir la etiqueta `vX.Y.Z`. Si la rama es `main`, es una sola casilla. Si no hay nada que subir, dilo y acaba. Si marca `main` o una etiqueta sin la rama y eso llevaría commits sin subir, díselo y vuelve a preguntar.
 5. **Ejecuta sólo lo marcado,** en este orden, cada orden por separado, con `timeout` 600000 y la salida entera:
    1. la rama: `git push origin <rama>`;
    2. `main`: `git fetch . HEAD:main`, que se niega si no es avance directo (si ya estás en `main`, sobra), y `git push origin main`;
