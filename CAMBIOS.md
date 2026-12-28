@@ -31,9 +31,14 @@ versión queda el número nuevo, con `-duet.1` detrás. Después,
 
 ## Lo probado y lo que no (2026-12-28)
 
-- **Probado, sin correr una obra:** `claude plugin validate --strict` pasa; se instala desde su marketplace en una configuración aparte, con sus seis skills y cinco
-  agentes; los guiones corren en Linux; y un agente que no escribió estos papeles los siguió en un repo de juguete, de `continuar` hasta el primer despacho y la
-  pregunta al dueño. Encontró ocho fallos; siete están corregidos. El octavo es una frase de la 1.4.0 y se deja igual.
-- **Sin probar:** instalada en una cuenta de claude.ai; que Duet ofrezca los agentes `casa:…` (si no, `duet.md` dice cómo se despachan); una obra entera; y la vara.
+- **Los papeles y los guiones:** `claude plugin validate --strict` pasa; los guiones corren en Linux; y un agente que no escribió estos papeles los siguió en un repo de
+  juguete, de `continuar` hasta el primer despacho y la pregunta al dueño. Encontró ocho fallos; siete están corregidos. El octavo es una frase de la 1.4.0 y se deja igual.
+- **La instalación:** añadida en una cuenta de claude.ai, una tarea nueva de Duet carga las seis skills y los cinco agentes `casa:…`.
+- **Una obra chica, de principio a fin,** en una app de juguete de reservas con un fallo contado con palabras de dueño; una corrida, con la regla escrita antes. Diseño, plan de
+  una tanda, implementador, revisor, una ronda por dos Importantes, su mirada y la suite. La prueba escondida pasa de 8 a 16 de 16; 7 minutos en total; 828.000 tokens entre cinco
+  agentes. Todo quedó en la rama, `main` sin tocar, y otro clon la recuperó y pasó la suite.
+- **Lo que esa obra no dice:** corrió con agentes `general-purpose` que leían los papeles, y no con el plugin cargado; a quien diseñó se le dijo qué skill tocaba; y la dirigió
+  la sesión que montó la prueba.
+- **Sin probar:** esa misma obra con el plugin cargado; una pregunta al dueño a mitad de obra; dos tandas o más, el riesgo y el cierre entero; y la vara.
 - **Peor que en el equipo:** los USD no se miden; sin herramienta de capturas que corra en Linux no hay láminas ni probador; y los papeles pasan del tope de
   80.000 bytes del taller, por `duet.md`.
