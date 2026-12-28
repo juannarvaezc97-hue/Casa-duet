@@ -7,7 +7,7 @@ description: "Con una spec aprobada por el dueño y antes de tocar código, escr
 
 # De la spec aprobada a las tandas
 
-Lee antes, si existen, `.casa/propio/plan-casa.md` (manda sobre esta skill) y `.casa/casa.json`. Al dueño, siempre de usted.
+Lee antes `${CLAUDE_PLUGIN_ROOT}/duet.md`, entero, y síguelo: aquí manda en lo que nombra. Y, si existen, `.casa/propio/plan-casa.md` (manda sobre esta skill) y `.casa/casa.json`. Al dueño, siempre de usted.
 
 El plan registra decisiones y casos, sin código. Se llama como su spec: `docs/casa/plans/2027-01-15-tareas-vencidas.md`. Si la spec no está `aprobada` en su `Estado:`, para y pide el visto bueno. Si te dan un plan, ya está escrito: sigue por lo que le falte del §6 en adelante; con `Falta su sí:`, haz esa pregunta. Un cambio pequeño no lleva spec: el §9 dice qué cambia.
 
@@ -121,7 +121,7 @@ Apunta lo que traigan en `diseno-notas.md`, tal cual, con su gravedad y quién l
 
 ## 7. Lo que costó diseñar
 
-Por cada renglón `Empieza:` de `diseno-notas.md`, corre `casa-coste --sesion <id> --desde <esa hora>` (si no está en el PATH, `node "${CLAUDE_PLUGIN_ROOT}/guiones/casa-coste.mjs"`). Suma los `reloj` y los `TOTAL`; el plan acaba así:
+Por cada renglón `Empieza:` de `diseno-notas.md`, corre `node "${CLAUDE_PLUGIN_ROOT}/guiones/casa-coste.mjs" --sesion <id> --desde <esa hora>`. Suma los `reloj` y los `TOTAL`; el plan acaba así:
 
 `**Lo que costó diseñar:** 42 min de reloj y 6,10 USD (casa-coste, 2027-01-15)`
 

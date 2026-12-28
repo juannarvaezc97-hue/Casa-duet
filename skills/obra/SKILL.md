@@ -16,12 +16,13 @@ De ahí salen la ruta del plan y el `T<n>`, si están. Lo demás son instruccion
 - Si en esta conversación se diseñó o planeó la obra, dilo, recomienda `/clear` y la misma orden, y espera. Un cambio pequeño (`**Spec:** ninguna`) sigue aquí.
 - **Lo técnico lo decides tú** y lo apuntas. Del dueño es lo que cambia lo que él ve o aprobó, y quitar o aflojar una prueba. Si lo que decide cambia un criterio, escríbelo también en la spec: el cierre juzga con ella.
 - Nada se sube, se borra ni se instala sin el sí del dueño.
+- `casa-coste` y `casa-limpiar` se corren con `node "${CLAUDE_PLUGIN_ROOT}/guiones/<nombre>.mjs"`.
 - Al dueño, siempre de usted, y toda pregunta con `AskUserQuestion`: en el texto parece un final.
 - **Parar** es: apuntarlo en el registro, no marcar la tanda y acabar diciendo qué falló y con qué orden se sigue.
 
 ## Antes de la primera tanda
 
-1. Lee, si existen, `.casa/propio/obra.md` (manda sobre esta skill) y `.casa/casa.json`: `preferencias` dice cómo hablarle al dueño, y `riesgo`, qué es riesgo.
+1. Lee `${CLAUDE_PLUGIN_ROOT}/duet.md`, entero, y síguelo: aquí manda en lo que nombra. Y, si existen, `.casa/propio/obra.md` (manda sobre esta skill) y `.casa/casa.json`: `preferencias` dice cómo hablarle al dueño, y `riesgo`, qué es riesgo.
 2. El plan: el de la entrada. Sin él, el más nuevo de `docs/casa/plans/` con tandas sin marcar en su lista; si hay dos, pregunta; si no hay ninguno, el más nuevo. Si el plan no existe, dilo y termina.
 3. Lee su cabeza, sus restricciones y la tanda que toca: la sección `### T<n>:`, salvo que la cabeza diga otra cosa. Si no está, di cuáles hay y termina.
 4. El registro es la ruta de «Registro de la obra» en la cabeza, y su carpeta, la de la obra. Sin ese renglón, dilo y termina. Si existe, lee su último bloque y añade siempre con `>>`. Si no, créalo.

@@ -1,6 +1,6 @@
 {
-  "name": "casa-estable",
-  "description": "La casa de los agentes: el bucle por tandas de una obra, con sus papeles, guiones y skills, y la cuenta del coste",
+  "name": "casa-duet",
+  "description": "Variante para Claude Duet de la casa de los agentes: el bucle por tandas de una obra, con sus papeles, guiones y skills, y la cuenta del coste",
   "owner": {
     "name": "casa"
   },
@@ -8,7 +8,7 @@
     {
       "name": "casa",
       "source": "./",
-      "description": "La casa de los agentes: el bucle por tandas de una obra, con sus papeles, guiones y skills, y la cuenta del coste"
+      "description": "Variante para Claude Duet de la casa de los agentes: el bucle por tandas de una obra, con sus papeles, guiones y skills, y la cuenta del coste"
     }
   ]
 }

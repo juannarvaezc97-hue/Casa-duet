@@ -5,7 +5,7 @@ description: "Monta la casa en un proyecto, nuevo o ya montado, sin pisar nada. 
 
 # Montar la casa en un proyecto
 
-Lee antes, si existen, `.casa/propio/iniciar.md` (manda sobre esta skill) y `.casa/casa.json`. Trabaja en la raíz del repo (`git rev-parse --show-toplevel`). Al dueño, siempre de usted.
+Lee antes `${CLAUDE_PLUGIN_ROOT}/duet.md`, entero, y síguelo: aquí manda en lo que nombra. Y, si existen, `.casa/propio/iniciar.md` (manda sobre esta skill) y `.casa/casa.json`. Trabaja en la raíz del repo (`git rev-parse --show-toplevel`). Al dueño, siempre de usted.
 
 **Nada se borra ni se cambia sin el sí del dueño, punto por punto.** Enseña cada cambio antes de hacerlo y no pises nada: a lo que ya existe sólo se le añade lo que falta.
 
@@ -36,7 +36,7 @@ Con las respuestas, corre una vez la suite y los tipos, y dile cuántas pruebas 
   ## La casa
 
   - La configuración está en `.casa/casa.json`; los añadidos del proyecto, en `.casa/propio/`.
-  - Las specs van en `docs/casa/specs/`; los planes, en `docs/casa/plans/`; el registro de cada obra, en `.casa/obras/<obra>/progress.md`, que git no guarda.
+  - Las specs van en `docs/casa/specs/`; los planes, en `docs/casa/plans/`; el registro de cada obra, en `.casa/obras/<obra>/progress.md`: git lo ignora, y desde Duet se guarda igual en la rama de la obra.
   - Un fallo que el dueño encuentre en una obra ya cerrada se apunta en el registro de esa obra, bajo «Después de cerrar», y se arregla con `/casa:diseno-casa`, como un cambio pequeño.
   ```
 - `.gitattributes`, con `* -text`. Si ya había uno, no se toca; y no se pone si `git ls-files --eol` da algún `i/lf` con `w/crlf`: git daría por cambiados todos sus renglones. Dile cuál de las dos fue.

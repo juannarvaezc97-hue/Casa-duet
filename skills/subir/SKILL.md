@@ -5,7 +5,7 @@ description: "Mide lo que hay sin subir, le pregunta al dueño con casillas qué
 
 # Subir, decidiendo el dueño cada vez
 
-Lee antes, si existen, `.casa/propio/subir.md` (manda sobre esta skill) y `.casa/casa.json`. Al dueño, siempre de usted.
+Lee antes `${CLAUDE_PLUGIN_ROOT}/duet.md`, entero, y síguelo: aquí manda en lo que nombra. Y, si existen, `.casa/propio/subir.md` (manda sobre esta skill) y `.casa/casa.json`. Al dueño, siempre de usted.
 
 1. **Antes de nada,** para y dilo si:
    - `git status --porcelain` no sale vacío, o hay un agente trabajando;

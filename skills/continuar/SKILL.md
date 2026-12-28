@@ -5,7 +5,7 @@ description: "Tras un clear, o cuando el dueño escribe «continuemos», dice d�
 
 # Dónde quedó el trabajo
 
-Lee antes, si existen, `.casa/propio/continuar.md` (manda sobre esta skill) y `.casa/casa.json`. Sólo lees: no abres nada, dices la orden. Al dueño, siempre de usted.
+Lee antes `${CLAUDE_PLUGIN_ROOT}/duet.md`, entero, y síguelo: aquí manda en lo que nombra. Y, si existen, `.casa/propio/continuar.md` (manda sobre esta skill) y `.casa/casa.json`. Sólo lees: no abres nada, dices la orden. Al dueño, siempre de usted.
 
 Si no hay `.casa/` y `git ls-files -co '*casa.json'` encuentra uno en otra carpeta, para y díselo: antes va la mudanza de nombres, que está en `docs/cambio-de-cada-repo.md` del repo de la casa. `/casa:iniciar` va después, y no la hace.
 
