@@ -96,6 +96,7 @@ carpeta de la herramienta de capturas (`rutas.capturas`), tus `preferencias` y e
 |---|---|
 | Un agente se corta o no avanza | Mira lo que dejó y despacha otro, una vez. Al segundo corte, para y te lo dice |
 | La suite sale roja | El implementador la arregla, o demuestra que lo rojo es ajeno y pasa solo; el revisor lo mira. Si no, para |
+| El proyecto pide Windows y aquí hay pruebas que caen siempre | Las apunta en una lista antes de empezar, te dice cuántas son y para sólo si cae otra. Ésas las compruebas en tu equipo |
 | La tanda toca algo de riesgo | Sube a riesgo: auditor, implementador en Opus y revisor con más tiempo. Nunca baja |
 | Hace falta una decisión tuya | Si bloquea o es grave, te la pregunta en el momento; si no, va en el bloque del cierre |
 | La tarea se borra a mitad | Lo guardado está en su rama: `/casa:continuar`, en una tarea nueva |

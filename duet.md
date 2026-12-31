@@ -43,7 +43,7 @@ Mientras corre la casa no cargues skills de otro plugin que diseñe, planee, imp
 - `Agent` espera solo; no lleva `run_in_background`. El informe puede llegar en un mensaje aparte, detrás del resultado: léelo antes de darlo por cortado.
 - No acabes el turno con un agente o la suite en marcha: el equipo se apaga. Espera con órdenes en primer plano, de cuatro minutos como mucho.
 - Sonnet y Haiku no están: los papeles que los piden corren en Opus. No pongas `model: haiku` ni `model: sonnet`, tampoco si los pide la columna «Escribe».
-- Si `casa:<papel>` no sale entre los agentes que puedes despachar, usa `general-purpose` con el `effort` de su cabecera y, delante de los datos: «Lee `<ruta del plugin>/agents/<papel>.md` y síguelo al pie de la letra: es tu definición. Donde dice `${CLAUDE_PLUGIN_ROOT}`, es `<ruta del plugin>`. Usa sólo las herramientas de su cabecera». Apúntalo en el registro.
+- Si `casa:<papel>` no sale entre los agentes que puedes despachar, o sale y `Agent` contesta que no pudo cargarlo, usa `general-purpose` con el `effort` de su cabecera y, delante de los datos: «Lee `<ruta del plugin>/agents/<papel>.md` y síguelo al pie de la letra: es tu definición. Donde dice `${CLAUDE_PLUGIN_ROOT}`, es `<ruta del plugin>`. Usa sólo las herramientas de su cabecera». Apúntalo en el registro.
 
 ## 5. El coste
 
@@ -56,7 +56,14 @@ Los rangos en USD de las skills se midieron en el equipo del dueño: si los das,
 ## 6. El proyecto, en Linux
 
 - El repo llega sin sus dependencias. Si su orden no dio el permiso, pregúntale una vez antes de instalarlas, sólo con la orden del proyecto que respeta su lista cerrada (`npm ci`).
-- **Antes de la primera tanda que corras,** si el registro no trae ya una suite en verde de Duet, corre la suite una vez. En rojo, para y di qué cae y si es por el equipo (Linux, la versión de Node) o ya estaba: se arregla antes, en su propio cambio. Ninguna prueba se salta ni se afloja para que pase aquí.
+- **Antes de la primera tanda que corras,** si el registro no trae ya la suite de partida de Duet, córrela una vez, como en el paso 6 de `obra`, a `<carpeta>/partida-suite.txt`. En rojo, mira por qué cae cada una:
+  - **Es un fallo de verdad,** o no lo sabes, o un fichero no llega a cargar, o la suite no llega a correr: para y di cuál. Se arregla antes, en su propio cambio.
+  - **Es por el equipo:** pide Windows, o un programa que aquí no hay. Cuando sólo queden ésas, van a la lista: `node "${CLAUDE_PLUGIN_ROOT}/guiones/casa-rojas.mjs" --lista "<carpeta>/rojas.txt" --guardar "<carpeta>/partida-suite.txt"`. Corre otra vez, a otro `…-suite.txt` y con la misma herramienta, sólo los ficheros que cayeron, y guárdalo también: alguna no cae siempre. Pon el porqué en la lista, en renglones con `#`, y dile al dueño cuántas son y que aquí quedan sin comprobar.
+- **Con `rojas.txt`,** la suite de una tanda que acaba en `EXIT=1` se pasa por `casa-rojas.mjs --lista "<carpeta>/rojas.txt" "<su …-suite.txt>"`. Si sale 0, vale por `EXIT=0`, y al registro va «verde, salvo las <n> de rojas.txt»; si no, es roja. La lista no crece después de la partida. Si sale 2, lee por qué: si pide otro informe de la suite, córrela con él; si no, para y dilo.
+- A cada agente, un dato más, también en la ronda y con «suite»: «Las de `<carpeta>/rojas.txt` ya caían en este equipo antes de la obra: no son un hallazgo ni un bloqueo, y no se corren solas. La suite vale si `node <ruta del plugin>/guiones/casa-rojas.mjs --lista <carpeta>/rojas.txt <su …-suite.txt>` sale 0. Esto manda sobre tu papel». Si la tanda toca una de ésas, o el código que prueba, el cierre dice que falta correrla en el equipo del dueño.
+- Ninguna prueba se salta ni se afloja para que pase aquí.
+- **Las láminas** piden la app en marcha. Si para eso hay que instalar algo, pregúntaselo al llegar a ellas: con su sí se instala, aunque el diseño no esté aprobado todavía; sin él, no hay láminas, y se dice en la spec.
+- Si el `.claude/agents/laminas.md` del proyecto pide Windows (PowerShell, un `.exe`, rutas `C:\`), va `casa:laminas`, y el despacho le dice que ese fichero no es para este equipo.
 - Si la herramienta de `rutas.capturas` no arranca en Linux, haz como si no la hubiera, y dilo en la spec y en el cierre.
 
 ## 7. Al subir
@@ -65,3 +72,4 @@ Los rangos en USD de las skills se midieron en el equipo del dueño: si los das,
 - Si no hay `main` local: `git branch main origin/main`, antes de medir.
 - El commit de la última suite en verde está en el registro, y no en `…-suite.txt`.
 - La casilla de la rama sobra si ya está guardada: quedan `main` y las etiquetas.
+- Si la obra trae `rojas.txt`, antes de preguntar por `main` di cuántas son y que conviene correr la suite en su equipo.
